@@ -46,17 +46,6 @@ export function Students({ universities }: StudentsProps) {
         title="Students"
         description="Current student strength by program type, gender, region, and reported social category."
       />
-      <div className="metric-grid">
-        {metricCards.map(({ university, percent }) => (
-          <MetricCard
-            key={university.institute.shortName}
-            label={`${university.institute.shortName} · socially challenged`}
-            value={formatPercent(percent)}
-            hint="SC + ST + OBC / total student strength"
-            color={getColor(universities, university.institute.shortName)}
-          />
-        ))}
-      </div>
       <div className="chart-grid">
         <ChartPanel
           title="Gender split by program"
@@ -158,6 +147,17 @@ export function Students({ universities }: StudentsProps) {
             </table>
           </div>
         </section>
+      </div>
+      <div className="metric-grid">
+        {metricCards.map(({ university, percent }) => (
+          <MetricCard
+            key={university.institute.shortName}
+            label={`${university.institute.shortName} · socially challenged`}
+            value={formatPercent(percent)}
+            hint="SC + ST + OBC / total student strength"
+            color={getColor(universities, university.institute.shortName)}
+          />
+        ))}
       </div>
     </div>
   );

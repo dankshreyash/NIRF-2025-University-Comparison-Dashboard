@@ -496,22 +496,17 @@ summary:focus-visible {
   font-size: 9px;
   font-weight: 500;
   line-height: 1.35;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .metric-card strong {
   display: block;
   margin-top: 9px;
-  overflow: hidden;
   font-family: var(--font-display);
   font-size: 20px;
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  line-height: 1.15;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .metric-card strong[title="Not reported"] {
@@ -1300,6 +1295,10 @@ tbody tr:hover td.td-best-val {
   gap: 5px;
 }
 
+.metric-grid:has(.university-summary-card) {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
 .university-summary-card {
   position: relative;
   display: grid;
@@ -1325,11 +1324,14 @@ tbody tr:hover td.td-best-val {
 }
 
 .university-summary-card .metric-card {
-  padding: 9px;
+  padding: 10px;
 }
 
 .university-summary-card .metric-card strong {
   font-size: 13px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 .university-summary-card .metric-card strong[title="Not reported"] {
